@@ -32,7 +32,7 @@ hk = "latest"                            # fast local git hooks and project lint
 docker-cli = "latest"                    # Docker client; daemon is Colima (macOS) or system Docker (Linux)
 "github:justEstif/mdview" = "latest"
 cloudflared = "latest"
-pnpm = "12.21.0"
+pnpm = "12.25.1"
 android-sdk = "latest"
 gh = { version = "latest", minimum_release_age = "0s", lazy = true }
 pi = "latest"
