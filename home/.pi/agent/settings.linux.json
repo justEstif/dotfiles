@@ -1,14 +1,14 @@
 {
   "theme": "one-dark",
-  "lastChangelogVersion": "1.7.0",
+  "lastChangelogVersion": "1.8.0",
   "hideThinkingBlock": true,
   "defaultThinkingLevel": "off",
   "defaultProvider": "zai",
-  "defaultModel": "glm-5.2",
+  "defaultModel": "glm-5.4",
   "enabledModels": [
     "zai/*"
   ],
-  "quietStartup": "header",
+  "quietStartup": true,
   "compaction": {
     "reserveTokens": 60000,
     "keepRecentTokens": 10000

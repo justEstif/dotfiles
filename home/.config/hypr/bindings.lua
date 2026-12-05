@@ -55,3 +55,7 @@ hl.unbind("SUPER + SHIFT + Y")
 
 -- Omarchy Cleaner: unbind packaged defaults for removed apps (2026-08-16)
 hl.unbind("SUPER + SHIFT + ALT + M")
+
+-- Show/hide the top bar (battery, wifi, clock) on demand. Hidden by default via
+-- `omarchy toggle bar on` (flag: ~/.local/state/omarchy/toggles/bar-off).
+o.bind("SUPER + Y", "Toggle top bar", "omarchy toggle bar")
