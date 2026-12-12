@@ -41,6 +41,7 @@ later(function()
 			hack = { pattern = "HACK", group = "MiniHipatternsHack" },
 			todo = { pattern = "TODO", group = "MiniHipatternsTodo" },
 			note = { pattern = "NOTE", group = "MiniHipatternsNote" },
+			agent = { pattern = "@agent", group = "DiagnosticError" },
 		},
 	})
 end)
