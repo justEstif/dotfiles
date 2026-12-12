@@ -7,8 +7,11 @@ vim.keymap.set("v", "p", [["_dP]], { desc = "Keep the yanked text when pasting i
 vim.keymap.set("n", [[s]], [[<Nop>]])
 vim.keymap.set("x", [[s]], [[<Nop>]])
 
--- use MiniPick spell suggest
-vim.keymap.set("n", "z=", "<Cmd>lua MiniExtra.pickers.spellsuggest()<CR>", { desc = "Spelling suggest" })
+-- mini.basics binds <C-l> to <C-w>l, so <Esc> clears hlsearch + 0.13 multicursors.
+vim.keymap.set("n", "<Esc>", function()
+	vim.cmd.nohlsearch()
+	vim.api.nvim_buf_clear_namespace(0, vim.api.nvim_create_namespace("nvim.multicursor"), 0, -1)
+end, { desc = "Clear search highlight and multicursors" })
 
 -- Leader mappings ============================================================
 _G.Config.leader_group_clues = {
@@ -18,6 +21,7 @@ _G.Config.leader_group_clues = {
 	{ mode = "n", keys = "<Leader>f", desc = "+Files" },
 	{ mode = "n", keys = "<Leader>l", desc = "+Lsp" },
 	{ mode = "n", keys = "<Leader>p", desc = "+Packages" },
+	{ mode = "n", keys = "<Leader>s", desc = "+Server" },
 }
 
 -- Create `<Leader>` mappings
@@ -62,6 +66,10 @@ nmap_leader("f*", "<cmd>Pick grep pattern='<cword>'<cr>", "Grep under cursor")
 
 -- p is for 'packages'
 nmap_leader("pu", "<Cmd>packupdate<CR>", "Update plugins (vim.pack)")
+
+-- s is for 'server' (0.13 :connect / :detach!)
+nmap_leader("sc", "<Cmd>connect<CR>", "Connect to Nvim server / SSH")
+nmap_leader("sd", "<Cmd>detach!<CR>", "Detachable server (keep alive)")
 
 vim.keymap.set("v", "gs", function()
 	vim.treesitter.select()

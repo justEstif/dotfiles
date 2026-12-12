@@ -9,28 +9,21 @@ local function get_git_branch()
 end
 
 local workspace_path = vim.fn.getcwd()
-local project_name = vim.fn.fnamemodify(workspace_path, ":t")
 local git_branch = get_git_branch()
+local marks_dir = vim.fn.stdpath("data") .. "/marks"
+vim.fs.mkdir(marks_dir, { parents = true })
 
-local project_dir = vim.fn.stdpath("data") .. "/marks/" .. project_name
-if git_branch then
-	project_dir = project_dir .. "/" .. git_branch
-end
-if vim.fn.isdirectory(project_dir) == 0 then
-	vim.fn.mkdir(project_dir, "p")
-end
-
-local shadafile = project_dir .. "/" .. vim.fn.sha256(workspace_path):sub(1, 8)
-if git_branch then
-	shadafile = shadafile .. "_" .. git_branch
-end
-vim.opt.shadafile = shadafile .. ".shada"
+local identity = git_branch and (workspace_path .. ":" .. git_branch) or workspace_path
+vim.opt.shadafile = marks_dir .. "/" .. vim.fs.slug(identity) .. ".shada"
 vim.opt.shada:append("f1")
 
 local mark_signs_ns = vim.api.nvim_create_namespace("project_marks_signs")
 
 local function refresh_mark_signs(bufnr)
 	bufnr = bufnr or vim.api.nvim_get_current_buf()
+	if not vim.api.nvim_buf_is_valid(bufnr) then
+		return
+	end
 	vim.api.nvim_buf_clear_namespace(bufnr, mark_signs_ns, 0, -1)
 
 	for _, item in ipairs(vim.fn.getmarklist()) do
@@ -45,39 +38,41 @@ local function refresh_mark_signs(bufnr)
 	end
 end
 
+local function refresh_visible_mark_signs()
+	local seen = {}
+	for _, win in ipairs(vim.api.nvim_list_wins()) do
+		local buf = vim.api.nvim_win_get_buf(win)
+		if not seen[buf] then
+			seen[buf] = true
+			refresh_mark_signs(buf)
+		end
+	end
+end
+
 vim.api.nvim_create_autocmd({ "BufEnter", "BufWinEnter" }, {
 	callback = function(args)
 		refresh_mark_signs(args.buf)
 	end,
 })
 
--- Auto-allocate next free A-Z mark; Harpoon-style, no letter-picking.
-local used = {}
-for i = 65, 90 do
-	used[string.char(i)] = false
-end
-for mark in pairs(used) do
-	if vim.api.nvim_get_mark(mark, {})[1] ~= 0 then
-		used[mark] = true
-	end
-end
+-- 0.13: MarkSet fires on mark set, move, and :delmarks (line == 0).
+vim.api.nvim_create_autocmd("MarkSet", {
+	pattern = "[A-Z]",
+	callback = refresh_visible_mark_signs,
+})
 
+-- Auto-allocate next free A-Z mark; Harpoon-style, no letter-picking.
 local function next_mark()
-	local free = {}
-	for m in pairs(used) do
-		free[#free + 1] = m
-	end
-	table.sort(free)
-	for _, m in ipairs(free) do
-		if not used[m] then
-			return m
+	for i = 65, 90 do
+		local mark = string.char(i)
+		if vim.api.nvim_get_mark(mark, {})[1] == 0 then
+			return mark
 		end
 	end
 end
 
 local function release(mark)
-	if mark:match("[A-Z]") then
-		used[mark] = false
+	if mark:match("^[A-Z]$") then
 		vim.cmd("delmarks " .. mark)
 		vim.cmd("wshada!")
 	end
@@ -91,18 +86,18 @@ local function set_mark()
 	end
 	local pos = vim.api.nvim_win_get_cursor(0)
 	vim.api.nvim_buf_set_mark(0, mark, pos[1], pos[2], {})
-	used[mark] = true
 	vim.cmd("wshada!")
-	refresh_mark_signs()
 	vim.notify(string.format("Mark '%s' set", mark))
 end
 
 local function remove_line_mark()
+	local bufnr = vim.api.nvim_get_current_buf()
 	local line = vim.api.nvim_win_get_cursor(0)[1]
-	for mark, is_set in pairs(used) do
-		if is_set and vim.api.nvim_get_mark(mark, {})[1] == line then
+	for i = 65, 90 do
+		local mark = string.char(i)
+		local pos = vim.api.nvim_get_mark(mark, {})
+		if pos[1] == line and pos[3] == bufnr then
 			release(mark)
-			refresh_mark_signs()
 			vim.notify(string.format("Mark '%s' removed", mark))
 			return
 		end
@@ -111,10 +106,8 @@ local function remove_line_mark()
 end
 
 local function clear_all()
-	for mark in pairs(used) do
-		release(mark)
-	end
-	refresh_mark_signs()
+	vim.cmd("delmarks A-Z")
+	vim.cmd("wshada!")
 	vim.notify("All marks cleared")
 end
 

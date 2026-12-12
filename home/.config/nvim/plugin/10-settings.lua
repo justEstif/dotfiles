@@ -59,29 +59,15 @@ vim.api.nvim_create_autocmd("FileType", {
 })
 --
 -- Disable builtin ========================================================
+-- Leave dir.lua and zip.lua enabled (0.13 lightweight directory/zip browsers;
+-- mini.files still takes priority for local dirs via use_as_default_explorer).
 local disabled_built_ins = {
-	"getscript",
-	"getscriptPlugin",
 	"gzip",
-	"logipat",
-	"netrw",
 	"netrwPlugin",
-	"netrwSettings",
-	"netrwFileHandlers",
-	"tar",
-	"tarPlugin",
-	"rrhelper",
+	"remote_plugins",
 	"spellfile_plugin",
-	"vimball",
-	"vimballPlugin",
-	"zip",
-	"zipPlugin",
-	"tutor",
-	"rplugin",
-	"synmenu",
-	"optwin",
-	"compiler",
-	"bugreport",
+	"tarPlugin",
+	"tutor_mode_plugin",
 }
 
 for _, plugin in pairs(disabled_built_ins) do

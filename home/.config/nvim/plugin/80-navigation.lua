@@ -104,7 +104,16 @@ now(function()
 		if path == nil then
 			return vim.notify("Cursor is not on valid entry")
 		end
-		vim.fn.chdir(vim.fs.dirname(path))
+		local dir = vim.fs.dirname(path)
+		local target_win = files.get_explorer_state().target_window
+		if target_win and vim.api.nvim_win_is_valid(target_win) then
+			vim.api.nvim_win_call(target_win, function()
+				vim.cmd.bcd(vim.fn.fnameescape(dir))
+			end)
+			vim.notify("Buffer CWD: " .. dir)
+		else
+			vim.fn.chdir(dir)
+		end
 	end
 
 	local yank_path = function()
@@ -123,7 +132,7 @@ now(function()
 		pattern = "MiniFilesBufferCreate",
 		callback = function(args)
 			local b = args.data.buf_id
-			vim.keymap.set("n", "g~", set_cwd, { buffer = b, desc = "Set cwd" })
+			vim.keymap.set("n", "g~", set_cwd, { buffer = b, desc = "Set buffer cwd (:bcd)" })
 			vim.keymap.set("n", "gX", ui_open, { buffer = b, desc = "OS open" })
 			vim.keymap.set("n", "gy", yank_path, { buffer = b, desc = "Yank path" })
 		end,

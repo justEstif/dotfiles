@@ -18,9 +18,9 @@ later(function()
 		},
 		delay = { completion = 30 },
 	})
-	-- Set up LSP part of completion
+	-- Set up LSP part of completion (0.13 direct Lua function option)
 	local on_attach = function(args)
-		vim.bo[args.buf].omnifunc = "v:lua.MiniCompletion.completefunc_lsp"
+		vim.bo[args.buf].omnifunc = completion.completefunc_lsp
 	end
 	vim.api.nvim_create_autocmd("LspAttach", { callback = on_attach })
 	if vim.fn.has("nvim-0.11") == 1 then
@@ -89,6 +89,8 @@ end)
 
 later(function()
 	require("mini.bracketed").setup({
+		-- Free ]C/[C for 0.13 multicursor navigation (and ]c/[c for built-in diff jumps).
+		comment = { suffix = "" },
 		diagnostic = {
 			options = {
 				float = false,
