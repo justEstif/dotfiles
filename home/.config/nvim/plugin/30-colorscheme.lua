@@ -2,15 +2,16 @@ local add = vim.pack.add
 local now = Config.now
 
 -- Loads before first render; its boot-order position matters (hence its own file).
-add({ "https://github.com/olimorris/onedarkpro.nvim" })
+-- Palette matches the terminal on both machines: Omarchy Catppuccin on Linux
+-- (~/.local/state/omarchy/current/theme), Catppuccin Mocha in ghostty on macOS.
+add({ "https://github.com/catppuccin/nvim" })
 now(function()
-	require("onedarkpro").setup({
-		colors = {
-			onedark = { bg = "#282c34" }, -- match ghostty's One Dark (omarchy ghostty.conf & macOS Atom One Dark)
-		},
+	require("catppuccin").setup({
+		transparent_background = true,
+		float = { transparent = true },
 	})
 	local apply = function()
-		vim.cmd("colorscheme " .. (vim.o.background == "light" and "onelight" or "onedark"))
+		vim.cmd("colorscheme catppuccin-" .. (vim.o.background == "light" and "latte" or "mocha"))
 	end
 	apply()
 	-- Nvim's TUI queries the terminal bg (OSC 11) and flips 'background'; follow it.

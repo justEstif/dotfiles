@@ -11,12 +11,5 @@
   "terminal_scroll_speed": 1.0,
   "ui_font": "Comic Code Ligatures",
   "minimum_contrast": 1.0,
-  "theme": "atom-one-dark",
-  "colors": {
-    "accent": "#61afef",
-    "border": "#3e4451",
-    "canvas": "#282c34",
-    "selected": "#3e4451",
-    "surface": "#21252b"
-  }
+  "theme": "omarchy"
 }
