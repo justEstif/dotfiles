@@ -10,7 +10,7 @@
   ],
   "quietStartup": true,
   "compaction": {
-    "reserveTokens": 60000,
+    "reserveTokens": 200000,
     "keepRecentTokens": 10000
   },
   "terminal": {
@@ -26,7 +26,6 @@
     "npm:@ff-labs/pi-fff"
   ],
   "collapseChangelog": true,
-  "enableInstallTelemetry": false,
   "treeFilterMode": "no-tools",
   "tuiMode": "fullscreen",
   "enableSkillCommands": true,
