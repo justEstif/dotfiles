@@ -1,17 +1,22 @@
 {
-  "zoom": 1.1,
-  "font": "Comic Code Ligatures",
-  "theme": "atom-one-dark",
-  "colors": {
-    "accent": "#61afef",
-    "surface": "#21252b",
-    "canvas": "#282c34",
-    "selected": "#3e4451",
-    "border": "#3e4451"
-  },
+  "zoom": 1.100000023841858,
   "sounds": {
     "enabled": false
   },
-  "minimum_contrast": 1,
-  "ui_font": "Comic Code Ligatures"
+  "font": "Comic Code Ligatures",
+  "font_ligatures": false,
+  "terminal_rtl": false,
+  "terminal_line_height": 1.0,
+  "terminal_cell_width": 1.0,
+  "terminal_scroll_speed": 1.0,
+  "ui_font": "Comic Code Ligatures",
+  "minimum_contrast": 1.0,
+  "theme": "atom-one-dark",
+  "colors": {
+    "accent": "#61afef",
+    "border": "#3e4451",
+    "canvas": "#282c34",
+    "selected": "#3e4451",
+    "surface": "#21252b"
+  }
 }
