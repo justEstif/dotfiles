@@ -29,7 +29,7 @@ repo pieces ride on top of it:
 | Piece | Where | Notes |
 |---|---|---|
 | fish port of omarchy bash env | `home/.config/fish/conf.d/omarchy.fish` | aliases/fns from `/usr/share/omarchy/default/bash/` — omarchy ships bash only |
-| terminal | `home/.config/ghostty/` | omarchy base (theme-follow, `async-backend=epoll`) + Aporetic font + fish integration. Theme follows `omarchy theme set`; macOS falls back to a static theme |
+| terminal | `home/.config/ghostty/` | omarchy base (theme-follow, `async-backend=epoll`) + Aporetic font + fish integration. Theme follows `omarchy theme set` on Linux; macOS uses the static `themes/miniblue` (everything is miniblue, see `~/AGENTS.md`) |
 | editor | `home/.config/nvim/` | personal mini.nvim config + omarchy's OSC52 remote clipboard (`lua/omarchy/`, `plugin/55-clipboard.lua`) |
 | desktop configs | `config.linux.toml` `[dotfiles]` | hypr override files (`input.lua` = caps→ctrl), `omarchy/shell.json`, btop, mimeapps |
 | fonts | `home/.local/share/fonts/aporetic/` | Aporetic Sans Mono everywhere; sans-serif fontconfig alias in `conf.d/50-aporetic-default.conf` (separate file — `omarchy font set` rewrites its own `fonts.conf`) |
@@ -83,7 +83,7 @@ Platform configs load automatically — `mise config` should list `config.toml`
 
 File-level platform splits live in `config.linux.toml` / `config.macos.toml`
 (`[dotfiles]` sources: ghostty `<os>.conf`, pi `settings/mcp.<os>.json`;
-macOS also manages a One Dark Pi theme). Platform **env vars / PATH** go in those files'
+macOS also manages herdr `settings.macos.json`). Platform **env vars / PATH** go in those files'
 `[env]`; platform **runtime logic** (e.g. fish clipboard detection in
 `abbr.fish` / `pcp.fish`) stays as shell conditionals — mise config can't
 express runtime branching.

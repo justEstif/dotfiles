@@ -14,3 +14,12 @@ Home layout, filing rules and never-delete lists live in the folder-scoped `AGEN
 - Repos: clean + pushed = safe to delete; no remote or dirty = Trash. Worktrees via `git worktree remove`, never `rm -rf`.
 - Never touch `*.kdbx`, `~/Sync/`, `~/dotfiles/`, `~/ps4exploit/`, `~/.herdr/worktrees/` with unpushed branches.
 - Privileged commands from an agent: `pkexec` with a reason (see `omarchy` skill); `sudo` has no terminal here.
+
+# Theme
+
+Everything is **miniblue** (mini.nvim's base16 palette: bg `#112641`, fg `#e2e98f`, accent `#42f7ff`). Don't introduce another palette; when a new app needs colors, take them from this one.
+
+- Source of truth: `colors/miniblue.lua` in mini.nvim (`~/.local/share/nvim/site/pack/core/opt/mini.nvim/`).
+- Linux (Omarchy): theme `~/.config/omarchy/themes/miniblue/` (untracked). `omarchy theme set miniblue` generates terminal, Herdr, pi, shell from it.
+- Static copies in dotfiles: nvim `plugin/30-colorscheme.lua`, ghostty `themes/miniblue` (macOS), herdr-app `themes/miniblue.json` (macOS), lazygit `config.yml`, fish `themes/miniblue.theme`.
+- Change the palette → edit all of those, not just one.
