@@ -2,27 +2,27 @@ gui:
   sidePanelWidth: 0.2 # Starting/default width
   theme:
     activeBorderColor:
-      - "#61afef"
+      - "#42f7ff"
       - bold
     inactiveBorderColor:
-      - "#5c6370"
+      - "#8691a7"
     searchingActiveBorderColor:
-      - "#e5c07b"
+      - "#fcffaa"
       - bold
     optionsTextColor:
-      - "#61afef"
+      - "#42f7ff"
     selectedLineBgColor:
-      - "#3e4451"
+      - "#3a475e"
     selectedRangeBgColor:
-      - "#31353f"
+      - "#2a3650"
     cherryPickedCommitBgColor:
-      - "#3e4451"
+      - "#3a475e"
     cherryPickedCommitFgColor:
-      - "#c678dd"
+      - "#ca6ecf"
     unstagedChangesColor:
-      - "#e06c75"
+      - "#ffcfa0"
     defaultFgColor:
-      - "#abb2bf"
+      - "#e2e98f"
 os:
   edit: 'nvim {{filename}}'
   editAtLine: 'nvim +{{line}} {{filename}}'
