@@ -56,6 +56,8 @@ end)
 now(function()
 	require("mini.tabline").setup()
 	require("mini.statusline").setup()
+	-- 0.19: statuscolumn with wrapped/virtual-line marks and dimmed inactive windows.
+	require("mini.statuscolumn").setup()
 end)
 
 local filterout_lua_diagnosing = function(notif_arr)

@@ -7,7 +7,8 @@ vim.keymap.set("v", "p", [["_dP]], { desc = "Keep the yanked text when pasting i
 vim.keymap.set("n", [[s]], [[<Nop>]])
 vim.keymap.set("x", [[s]], [[<Nop>]])
 
--- mini.basics binds <C-l> to <C-w>l, so <Esc> clears hlsearch + 0.13 multicursors.
+-- mini.basics binds <C-l> to <C-w>l (and <C-c> to stop/clear/redraw), so <Esc>
+-- clears hlsearch + 0.13 multicursors.
 vim.keymap.set("n", "<Esc>", function()
 	vim.cmd.nohlsearch()
 	vim.api.nvim_buf_clear_namespace(0, vim.api.nvim_create_namespace("nvim.multicursor"), 0, -1)

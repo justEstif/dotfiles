@@ -90,6 +90,7 @@ end)
 later(function()
 	require("mini.bracketed").setup({
 		-- Free ]C/[C for 0.13 multicursor navigation (and ]c/[c for built-in diff jumps).
+		-- Extra cursors: ]m/[m (0.19 `multicursor` target).
 		comment = { suffix = "" },
 		diagnostic = {
 			options = {
@@ -138,6 +139,8 @@ now(function()
 			-- switch windows: <C-hjkl>
 			-- resize windows: <C-Arrow Keys>
 			windows = true,
+			-- `*`/`#` don't move the cursor; `n`/`N` open just enough folds
+			search = true,
 		},
 		autocommands = { basic = false },
 	})
