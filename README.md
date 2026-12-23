@@ -29,7 +29,7 @@ repo pieces ride on top of it:
 | Piece | Where | Notes |
 |---|---|---|
 | fish port of omarchy bash env | `home/.config/fish/conf.d/omarchy.fish` | aliases/fns from `/usr/share/omarchy/default/bash/` — omarchy ships bash only |
-| terminal | `home/.config/ghostty/` | omarchy base (theme-follow, `async-backend=epoll`) + Aporetic font + fish integration. Theme follows `omarchy theme set` on Linux; macOS uses the static `themes/miniblue` (everything is miniblue, see `~/AGENTS.md`) |
+| terminal | `home/.config/ghostty/` | omarchy base (theme-follow, `async-backend=epoll`) + Aporetic font + fish integration. Theme follows `omarchy theme set` on Linux; macOS uses the bundled `theme = catppuccin-mocha` (everything is Catppuccin Mocha, see `~/AGENTS.md`) |
 | editor | `home/.config/nvim/` | personal mini.nvim config + omarchy's OSC52 remote clipboard (`lua/omarchy/`, `plugin/55-clipboard.lua`) |
 | desktop configs | `config.linux.toml` `[dotfiles]` | hypr override files (`input.lua` = caps→ctrl), `omarchy/shell.json`, btop, mimeapps |
 | fonts | `home/.local/share/fonts/aporetic/` | Aporetic Sans Mono everywhere; sans-serif fontconfig alias in `conf.d/50-aporetic-default.conf` (separate file — `omarchy font set` rewrites its own `fonts.conf`) |

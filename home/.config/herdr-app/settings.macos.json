@@ -11,6 +11,6 @@
   "terminal_scroll_speed": 1,
   "ui_font": "Comic Code Ligatures",
   "minimum_contrast": 1,
-  "theme": "miniblue",
+  "theme": "catppuccin-mocha",
   "font_size": 16
 }

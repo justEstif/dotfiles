@@ -1,5 +1,5 @@
 if status is-interactive
-    # Static miniblue theme (themes/miniblue.theme). Omarchy ships no fish
-    # template, so this file is the single source on Linux and macOS.
-    fish_config theme choose miniblue
+    # Official theme bundled with fish 4 (`fish_config theme list`). Same palette
+    # as nvim, ghostty (macOS), lazygit and the Omarchy theme.
+    fish_config theme choose catppuccin-mocha
 end

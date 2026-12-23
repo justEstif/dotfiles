@@ -2,15 +2,27 @@ gui:
   sidePanelWidth: 0.2 # Starting/default width
   theme:
     activeBorderColor:
-      - "#42f7ff"
+      - "#89b4fa"
       - bold
     inactiveBorderColor:
-      - "#8691a7"
+      - "#a6adc8"
     searchingActiveBorderColor:
-      - "#fcffaa"
+      - "#f9e2af"
       - bold
     optionsTextColor:
-      - "#42f7ff"
+      - "#89b4fa"
+    selectedLineBgColor:
+      - "#313244"
+    selectedRangeBgColor:
+      - "#45475a"
+    cherryPickedCommitBgColor:
+      - "#313244"
+    cherryPickedCommitFgColor:
+      - "#f5c2e7"
+    unstagedChangesColor:
+      - "#fab387"
+    defaultFgColor:
+      - "#cdd6f4"
     selectedLineBgColor:
       - "#3a475e"
     selectedRangeBgColor:

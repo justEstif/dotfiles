@@ -1,7 +1,5 @@
+# herdr-core
 
-# Delegation
-
-- I delegate specialist work instead of doing it inline: reviews → `reviewer`, plans → `plan`, test-first implementation → `tdd`, anything else → `chief-of-staff` routes it.
 - Launch persistent agents with herdr-core: `hc run --bg --name <role> --cwd <repo> <template> "<task>"`, tasks end with `Report results with hc send $HC_TERMINAL_ID when done or stuck.`
 - Prefer follow-ups on idle operators (`hc send`) over new launches; never poll — `hc wait`.
 
@@ -17,9 +15,10 @@ Home layout, filing rules and never-delete lists live in the folder-scoped `AGEN
 
 # Theme
 
-Everything is **miniblue** (mini.nvim's base16 palette: bg `#112641`, fg `#e2e98f`, accent `#42f7ff`). Don't introduce another palette; when a new app needs colors, take them from this one.
+Everything is **Catppuccin Mocha** (bg `#1e1e2e`, fg `#cdd6f4`, accent `#89b4fa`). Don't introduce another palette; when a new app needs colors, take them from this one.
 
-- Source of truth: `colors/miniblue.lua` in mini.nvim (`~/.local/share/nvim/site/pack/core/opt/mini.nvim/`).
-- Linux (Omarchy): theme `~/.config/omarchy/themes/miniblue/` (untracked). `omarchy theme set miniblue` generates terminal, Herdr, pi, shell from it.
-- Static copies in dotfiles: nvim `plugin/30-colorscheme.lua`, ghostty `themes/miniblue` (macOS), herdr-app `themes/miniblue.json` (macOS), lazygit `config.yml`, fish `themes/miniblue.theme`.
+- Prefer the official theme/package for each app (stock Omarchy theme, ghostty's bundled theme, the `catppuccin/nvim` plugin, fish's bundled theme) over a hand-written copy. Write our own file only when nothing official exists.
+- Palette reference: https://catppuccin.com/palette — Linux state: `~/.local/state/omarchy/current/theme/`.
+- Linux (Omarchy): `omarchy theme set catppuccin` generates terminal, Herdr, pi, shell from it.
+- Static config in dotfiles: nvim `plugin/30-colorscheme.lua` (catppuccin/nvim), ghostty `macos.conf` (`theme = catppuccin-mocha`, bundled), herdr-app `themes/catppuccin-mocha.json` (macOS; no official Herdr theme), lazygit `config.yml` (official Catppuccin config), fish `conf.d/theme.fish` (bundled theme).
 - Change the palette → edit all of those, not just one.

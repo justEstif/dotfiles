@@ -14,7 +14,7 @@ codex = "latest"
 [dotfiles]
 "~/.gitconfig" = { source = "~/dotfiles/home/.gitconfig.macos" }
 "~/.config/ghostty/macos.conf" = {}
-"~/.config/herdr-app/settings.json" = { source = "~/dotfiles/home/.config/herdr-app/settings.macos.json" } # static miniblue theme (no Omarchy here)
+"~/.config/herdr-app/settings.json" = { source = "~/dotfiles/home/.config/herdr-app/settings.macos.json" } # static catppuccin-mocha theme (no Omarchy here)
 "~/.pi/agent/settings.json" = { source = "~/dotfiles/home/.pi/agent/settings.macos.json" }
 "~/.pi/agent/mcp.json" = { source = "~/dotfiles/home/.pi/agent/mcp.macos.json" }
 "~/.pi/agent/themes" = {}
