@@ -5,9 +5,7 @@
   "defaultThinkingLevel": "off",
   "defaultProvider": "zai",
   "defaultModel": "glm-5.4",
-  "enabledModels": [
-    "zai/*"
-  ],
+  "enabledModels": ["zai/*"],
   "quietStartup": true,
   "compaction": {
     "reserveTokens": 200000,
@@ -17,14 +15,8 @@
     "showImages": false,
     "showTerminalProgress": true
   },
-  "defaultTools": [
-    "+codemode"
-  ],
-  "packages": [
-    "npm:pi-hermes-memory",
-    "https://github.com/ayghri/i-have-adhd",
-    "npm:@ff-labs/pi-fff"
-  ],
+  "defaultTools": ["+codemode"],
+  "packages": ["https://github.com/ayghri/i-have-adhd", "npm:@ff-labs/pi-fff"],
   "collapseChangelog": true,
   "treeFilterMode": "no-tools",
   "tuiMode": "fullscreen",

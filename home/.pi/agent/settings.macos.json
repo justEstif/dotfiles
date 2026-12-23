@@ -4,23 +4,15 @@
   "defaultThinkingLevel": "low",
   "defaultProvider": "openai-codex",
   "defaultModel": "gpt-6-sol",
-  "enabledModels": [
-    "openai-codex/gpt-6-*"
-  ],
+  "enabledModels": ["openai-codex/gpt-6-*"],
   "quietStartup": true,
   "compaction": {
     "reserveTokens": 200000,
     "keepRecentTokens": 10000
   },
-  "packages": [
-    "npm:pi-hermes-memory",
-    "https://github.com/ayghri/i-have-adhd",
-    "npm:@ff-labs/pi-fff"
-  ],
+  "packages": ["https://github.com/ayghri/i-have-adhd", "npm:@ff-labs/pi-fff"],
   "theme": "omarchy-system",
-  "defaultTools": [
-    "+codemode"
-  ],
+  "defaultTools": ["+codemode"],
   "terminal": {
     "showTerminalProgress": true
   },
