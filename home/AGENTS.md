@@ -20,5 +20,5 @@ Everything is **Catppuccin Mocha** (bg `#1e1e2e`, fg `#cdd6f4`, accent `#89b4fa`
 - Prefer the official theme/package for each app (stock Omarchy theme, ghostty's bundled theme, the `catppuccin/nvim` plugin, fish's bundled theme) over a hand-written copy. Write our own file only when nothing official exists.
 - Palette reference: https://catppuccin.com/palette — Linux state: `~/.local/state/omarchy/current/theme/`.
 - Linux (Omarchy): `omarchy theme set catppuccin` generates terminal, Herdr, pi, shell from it.
-- Static config in dotfiles: nvim `plugin/30-colorscheme.lua` (catppuccin/nvim), ghostty `macos.conf` (`theme = catppuccin-mocha`, bundled), herdr-app `themes/catppuccin-mocha.json` (macOS; no official Herdr theme), lazygit `config.yml` (official Catppuccin config), fish `conf.d/theme.fish` (bundled theme).
+- Static config in dotfiles: nvim `plugin/30-colorscheme.lua` (catppuccin/nvim), ghostty `macos.conf` (`theme = catppuccin-mocha`, bundled), herdr-app `themes/catppuccin-mocha.json` (macOS; Herdr ships no Catppuccin, so a copy of `haksolot/catppuccin-herdr`, MIT), lazygit `config.yml` (official Catppuccin config), fish `conf.d/theme.fish` (bundled theme).
 - Change the palette → edit all of those, not just one.
