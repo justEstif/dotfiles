@@ -23,18 +23,6 @@ gui:
       - "#fab387"
     defaultFgColor:
       - "#cdd6f4"
-    selectedLineBgColor:
-      - "#3a475e"
-    selectedRangeBgColor:
-      - "#2a3650"
-    cherryPickedCommitBgColor:
-      - "#3a475e"
-    cherryPickedCommitFgColor:
-      - "#ca6ecf"
-    unstagedChangesColor:
-      - "#ffcfa0"
-    defaultFgColor:
-      - "#e2e98f"
 os:
   edit: 'nvim {{filename}}'
   editAtLine: 'nvim +{{line}} {{filename}}'
