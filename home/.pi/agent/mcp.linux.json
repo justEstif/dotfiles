@@ -1,3 +1,9 @@
 {
-  "mcpServers": {}
+  "$schema": "https://pi.dev/schemas/mcp.schema.json",
+  "mcpServers": {
+    "open-pencil": {
+      "command": "openpencil-mcp",
+      "description": "Inspect, modify, and export the document open in the OpenPencil design editor."
+    }
+  }
 }
