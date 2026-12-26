@@ -90,6 +90,9 @@ express runtime branching.
 
 ## Notes
 
+- Pi Roam runs as a systemd user service; if it stops or won't start, see
+  [docs/pi-roam.md](docs/pi-roam.md).
+
 - `pi/` holds live runtime state reached via `~/.pi/agent/{sessions,auth.json}`
   symlinks — gitignored, intentionally not migrated. To de-symlink later,
   physically move the real files into `~/.pi/agent/`, then remove `pi/` and
