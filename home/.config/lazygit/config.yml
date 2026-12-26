@@ -34,4 +34,4 @@ git:
       command: delta --dark --paging=never --side-by-side
 keybinding:
   universal:
-    quit: "<c-q>"
+    quit: ["<c-q>", <ctrl+c>]
