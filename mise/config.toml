@@ -10,33 +10,33 @@ rust = { version = "latest", components = ["rust-analyzer", "rust-src"] }
 usage = "latest"
 lazygit = "latest"
 "go:golang.org/x/tools/gopls" = "latest"
-"npm:agent-browser" = 'latest'           # browser, but cli
+"npm:agent-browser" = 'latest'                                                     # browser, but cli
 "npm:@earendil-works/pi-roam" = { version = "latest", minimum_release_age = "0s" } # Pi Roam server + `pi-roam` cli (needs node >=26.15.1)
-"npm:defuddle" = "latest"                # clean markdown + metadata extraction for bookmarks
+"npm:defuddle" = "latest"                                                          # clean markdown + metadata extraction for bookmarks
 zk = "latest"
-"github:jgm/pandoc" = "latest"           # universal document converter
-typst = "0.15.1"                         # fancy markdown
-neovim = "nightly"                       # editor ($EDITOR)
-fzf = "latest"                           # multi-select picker for interactive wtm cleanup
-delta = "latest"                         # git syntax-highlighting pager
-act = "latest"                           # run GitHub Actions locally
-eza = "latest"                           # modern ls
-gitleaks = "latest"                      # secret scanner
-bitwarden = "latest"                     # Bitwarden CLI (`bw`)
-television = "latest"                    # fuzzy finder TUI (tv)
+"github:jgm/pandoc" = "latest"                                                     # universal document converter
+typst = "0.15.1"                                                                   # fancy markdown
+neovim = "nightly"                                                                 # editor ($EDITOR)
+fzf = "latest"                                                                     # multi-select picker for interactive wtm cleanup
+delta = "latest"                                                                   # git syntax-highlighting pager
+act = "latest"                                                                     # run GitHub Actions locally
+eza = "latest"                                                                     # modern ls
+gitleaks = "latest"                                                                # secret scanner
+bitwarden = "latest"                                                               # Bitwarden CLI (`bw`)
+television = "latest"                                                              # fuzzy finder TUI (tv)
 ripgrep = "latest"
 fd = "latest"
 bat = "latest"
 zoxide = "latest"
-pitchfork = "latest"                     # manage background and delayed agent commands
-hk = "latest"                            # fast local git hooks and project lints
-docker-cli = "latest"                    # Docker client; daemon is Colima (macOS) or system Docker (Linux)
+pitchfork = "latest"                                                               # manage background and delayed agent commands
+hk = "latest"                                                                      # fast local git hooks and project lints
+docker-cli = "latest"                                                              # Docker client; daemon is Colima (macOS) or system Docker (Linux)
 "github:justEstif/mdview" = "latest"
 cloudflared = "latest"
-pnpm = "12.26.0"
+pnpm = "12.30.1"
 android-sdk = "latest"
 gh = { version = "latest", minimum_release_age = "0s", lazy = true }
-pi = "latest"
+pi = { version = "latest", minimum_release_age = "0s", lazy = true }
 uv = { version = "latest", minimum_release_age = "0s", lazy = true }
 
 [env]
@@ -64,7 +64,7 @@ credential_command = 'gh auth token --hostname "$MISE_CREDENTIAL_HOST"'
 "~/.config/gh/config.yml" = {}
 "~/.config/ghostty/config" = {}
 "~/.config/herdr-app/keys.json" = {}
-"~/.config/herdr-app/themes" = {} # herdr theme files: catppuccin-mocha.json from haksolot/catppuccin-herdr for macOS (Linux: hook also writes omarchy.json here)
+"~/.config/herdr-app/themes" = {}                                        # herdr theme files: catppuccin-mocha.json from haksolot/catppuccin-herdr for macOS (Linux: hook also writes omarchy.json here)
 "~/.config/herdr-core/stress-driver2.sh" = {}
 "~/.config/herdr-core/templates" = {}
 "~/.config/lazygit" = {}
