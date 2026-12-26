@@ -36,5 +36,6 @@ x-scheme-handler/tldraw-offline=tldraw-offline.desktop
 video/mp4=vlc.desktop
 text/markdown=omarchy-launch-editor.desktop
 text/x-markdown=omarchy-launch-editor.desktop
+image/x-sony-arw=darktable.desktop
 
 [Added Associations]
