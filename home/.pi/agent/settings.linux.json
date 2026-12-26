@@ -1,11 +1,13 @@
 {
   "theme": "omarchy-system",
-  "lastChangelogVersion": "1.11.0",
+  "lastChangelogVersion": "1.12.0",
   "hideThinkingBlock": true,
   "defaultThinkingLevel": "off",
   "defaultProvider": "zai",
   "defaultModel": "glm-5.4",
-  "enabledModels": ["zai/*"],
+  "enabledModels": [
+    "zai/*"
+  ],
   "quietStartup": true,
   "compaction": {
     "reserveTokens": 200000,
@@ -15,8 +17,13 @@
     "showImages": false,
     "showTerminalProgress": true
   },
-  "defaultTools": ["+codemode"],
-  "packages": ["https://github.com/ayghri/i-have-adhd", "npm:@ff-labs/pi-fff"],
+  "defaultTools": [
+    "+codemode"
+  ],
+  "packages": [
+    "https://github.com/ayghri/i-have-adhd",
+    "npm:@ff-labs/pi-fff"
+  ],
   "collapseChangelog": true,
   "treeFilterMode": "no-tools",
   "tuiMode": "fullscreen",
